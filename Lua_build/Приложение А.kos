@@ -1,0 +1,25 @@
+CC = /opt/KasperskyOS-Community-Edition-Qemu-1.4.0.102/toolchain/bin/aarch64-kos-clang
+AR = /opt/KasperskyOS-Community-Edition-Qemu-1.4.0.102/toolchain/bin/aarch64-kos-ar
+RANLIB = /opt/KasperskyOS-Community-Edition-Qemu-1.4.0.102/toolchain/bin/aarch64-kos-ranlib
+CFLAGS = -DNO_READLINE -DNO_TERMINFO -I./src -target aarch64-kos
+
+SRC = src/lapi.c src/lcode.c src/lctype.c src/ldebug.c src/ldo.c src/ldump.c \
+      src/lfunc.c src/lgc.c src/llex.c src/lmem.c src/lobject.c src/lopcodes.c \
+      src/lparser.c src/lstate.c src/lstring.c src/ltable.c src/ltm.c \
+      src/lundump.c src/lvm.c src/lzio.c src/lauxlib.c src/lbaselib.c \
+      src/lcorolib.c src/ldblib.c src/liolib.c src/lmathlib.c src/loadlib.c \
+      src/loslib.c src/lstrlib.c src/ltablib.c src/lutf8lib.c src/linit.c
+
+OBJ = $(SRC:.c=.o)
+
+all: liblua.a
+
+liblua.a: $(OBJ)
+	$(AR) rcs $@ $^
+	$(RANLIB) $@
+
+%.o: %.c
+	$(CC) $(CFLAGS) -c $< -o $@
+
+clean:
+	rm -f src/*.o liblua.a
