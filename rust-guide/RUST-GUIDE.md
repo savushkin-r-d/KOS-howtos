@@ -8,7 +8,7 @@
 2. Нажать на зелёную иконку в левом нижнем углу и выбрать `Connect to WSL`
 3. Дождаться надписи `WSL: Ubuntu-24.04` в левом нижнем углу
 
-> ![Подключение к WSL](pic?/1.png)
+> ![Подключение к WSL](pic/1.png)
 
 **Установка расширения KasperskyOS SDK (VSIX):**
 
@@ -90,7 +90,7 @@ cd /home/username/rust_project
 
 rm -rf .build
 
-cmake -G "Unix Makefiles" -B.build/aarch64-kos-debug \
+cmake -G "Unix Makefiles" -B .build/aarch64-kos-debug \
   -D CMAKE_TOOLCHAIN_FILE=/opt/KasperskyOS-Community-Edition-Qemu-1.4.0.102/toolchain/share/toolchain-aarch64-kos.cmake .
 
 cmake --build .build/aarch64-kos-debug --target all -j16

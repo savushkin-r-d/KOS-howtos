@@ -7,7 +7,7 @@
 2. Нажать на зелёную иконку в левом нижнем углу и выбрать `Connect to WSL`
 3. Дождаться надписи `WSL: Ubuntu-24.04` в левом нижнем углу
 
-> ![Подключение к WSL](pic?/1.png)
+> ![Подключение к WSL](pic/1.png)
 
 **Установка расширения KasperskyOS SDK (VSIX):**
 
@@ -29,10 +29,10 @@
 
 ### 1.3. Настройка проекта под C++
 
-1. В папке `src` переименовать `hello.c` на `Hello.cpp`
+1. В папке `src` переименовать `hello.c` на `hello.cpp`
 2. Открыть `CMakeLists.txt` в корне проекта
 3. Найти строчку `add_executable(Hello src/hello.c)`
-4. Заменить `hello.c` на `Hello.cpp`
+4. Заменить `hello.c` на `hello.cpp`
 5. Сохранить (`Ctrl+S`)
 
 ## 2. Сборка и запуск проекта
@@ -49,7 +49,7 @@
 **Способ 2 (через терминал):**
 
 ```bash
-cd /home/.../hello/имя проекта
+cd /home/.../hello/имя_проекта
 cmake --build .build/aarch64-kos-debug
 ```
 
@@ -58,7 +58,7 @@ cmake --build .build/aarch64-kos-debug
 **Запуск через терминал:**
 
 ```bash
-make -C /home/.../hello/имя проекта/.build/aarch64-kos-debug/einit sim
+make -C /home/.../hello/имя_проекта/.build/aarch64-kos-debug/einit sim
 ```
 **Остановка эмулятора:** нажать `Ctrl + C`
 
@@ -68,7 +68,6 @@ make -C /home/.../hello/имя проекта/.build/aarch64-kos-debug/einit sim
 
 **Правило:** для вывода всегда использовать `cerr` (стандартный поток ошибок).
 
-```cpp
 ```cpp
 cerr << "Текст" << endl;   //работает
 cout << "Текст" << endl;   //может не работать
